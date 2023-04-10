@@ -1,9 +1,8 @@
 Odin is the name of the project and software that allows users to run Win32 applications in eComStation (OS/2) operating system natively, almost as if they were intended to be OS/2 applications in the first place. It also makes porting from Win32 to OS/2 easier by providing a Win32 API implementation in OS/2: the Odin32 API.
 
 Binary compatibility is achieved by converting Windows EXE and DLL files (applications are made of those) into the format that OS/2 uses. Conversion can be permanent, or it can be done transparently at runtime, when an application is started. Conversion and loading of Win32 programs, basicaly, consists of:
-
-*     Converting PE (Portable Executable - Win32 binaries) objects in OS/2's LX (Linear eXecutable) format.
-*     Reassembling them in memory in the way OS/2 applications are supposed to be assembled.
+* Converting PE (Portable Executable - Win32 binaries) objects in OS/2's LX (Linear eXecutable) format.
+* Reassembling them in memory in the way OS/2 applications are supposed to be assembled.
 
 The program that will permanently convert binaries (EXE and DLL files) is called PE2LX.EXE. However, it's much more flexible to use dynamic, on-the-fly conversion (via PE.EXE loader)  because in that case executable modules on disk are not changed, and you can use your Win32 programs in both Windows and eCS (OS/2) from the same space on disk. ''Both methods can be automated and made absolutely transparent to users with the use of the WIN32K.SYS driver that allows OS/2 processes (WPS, command prompt...) to launch Win32 binaries as any other OS/2 applications, providing automatic conversion/loading at startup time.'' '''NOTE: The WIN32K.SYS approach is not building anymore with Odin 0.8 and up.  '''WIN32K.SYS from prior to 0.8 seem to work at this time (0.8.5''')'''
 
